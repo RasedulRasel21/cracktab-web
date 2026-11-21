@@ -1116,6 +1116,21 @@ export const SITE_URL =
 export const absoluteUrl = (path: string) =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
+/**
+ * The site-wide share image (app/opengraph-image.tsx), for pages that set
+ * their own `openGraph`. Next.js replaces a parent's openGraph object rather
+ * than merging it, so a page that defines openGraph without `images` loses
+ * the file-based default and shares with no picture at all. Every blog post
+ * without a cover, every category page and the apps hub were doing exactly
+ * that.
+ */
+export const DEFAULT_SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Cracktab — Shopify CRO Agency for DTC Brands",
+};
+
 // ------------------------------------------------------------------
 //  Blog (seed content — the live posts come from the database)
 // ------------------------------------------------------------------

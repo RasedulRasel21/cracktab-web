@@ -15,7 +15,7 @@ import {
   shopifyApps,
 } from "../lib/apps";
 import { findPublicAsset } from "../lib/publicAsset";
-import { absoluteUrl } from "../lib/site";
+import { absoluteUrl, DEFAULT_SHARE_IMAGE } from "../lib/site";
 
 const TITLE = "Shopify Apps by Cracktab: CRO, SEO, Reviews & Upsells";
 const DESCRIPTION =
@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     siteName: "Cracktab",
     title: TITLE,
     description: DESCRIPTION,
-    ...(ogImage && { images: [{ url: ogImage, width: 1200, height: 630 }] }),
+    images: [ogImage ? { url: ogImage, width: 1200, height: 630 } : DEFAULT_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    ...(ogImage && { images: [ogImage] }),
+    images: [ogImage ?? DEFAULT_SHARE_IMAGE.url],
   },
 };
 

@@ -127,6 +127,8 @@ export const shopifyApps: ShopifyApp[] = [
     pageLive: true,
     page: {
       seoTitle: "Free Shopify SEO App: Image Optimizer, Alt Text & Meta",
+      // Long enough already; " · Cracktab" would push it past ~60 characters.
+      seoTitleAbsolute: true,
       metaDescription:
         "Cracktab AI SEO is a free Shopify app with no limits. Compress images, fix meta descriptions, add alt text and schedule AI blog posts.",
       eyebrow: "Shopify app · Free",
@@ -232,6 +234,8 @@ export const shopifyApps: ShopifyApp[] = [
     pageLive: true,
     page: {
       seoTitle: "Free Shopify CRO App: Upsells, Timers & Trust Badges",
+      // Long enough already; " · Cracktab" would push it past ~60 characters.
+      seoTitleAbsolute: true,
       metaDescription:
         "Add 18 no-code conversion widgets to your Shopify store: upsells, countdown timers, stock indicators and trust blocks, with clicks tracked per widget.",
       eyebrow: "Shopify app · Free",
@@ -470,6 +474,8 @@ export const shopifyApps: ShopifyApp[] = [
     // cracktab.com page doc for this app yet.
     page: {
       seoTitle: "Diamond Ring Builder App with Live Pricing for Shopify",
+      // Long enough already; " · Cracktab" would push it past ~60 characters.
+      seoTitleAbsolute: true,
       metaDescription:
         "Let shoppers build made-to-order diamond rings on your product page, priced live from your own rate sheet. Free plan for up to 5 ring products.",
       eyebrow: "Shopify app · Free plan available",

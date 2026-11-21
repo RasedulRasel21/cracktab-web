@@ -29,10 +29,10 @@ export default async function BlogPage() {
         eyebrow="Blog"
         title={
           <>
-            Build stories &amp; <span className="text-accent">field notes.</span>
+            Shopify CRO &amp; ecommerce <span className="text-accent">blog.</span>
           </>
         }
-        subtitle="Behind-the-scenes on how we build, migrate, and grow Shopify stores — plus the occasional industry note."
+        subtitle="What we test, build and fix on Shopify stores: conversion rate optimization, speed, SEO, migrations and development, from the Cracktab team."
       />
 
       <BlogListing

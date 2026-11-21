@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     title: `Blog — Page ${page}`,
     description:
-      "Build stories, industry notes, and behind-the-scenes content from the Cracktab team.",
+      "More Shopify CRO, speed, SEO, migration and development guides from the Cracktab team: what we test, build and fix on Shopify stores.",
     // Each page is its own canonical. Pointing them all at /blog would ask
     // Google to drop every post that isn't on the first page.
     alternates: { canonical: `/blog/page/${page}` },
@@ -57,7 +57,7 @@ export default async function BlogPaginatedPage({
         eyebrow={`Blog — page ${page}`}
         title={
           <>
-            Build stories &amp; <span className="text-accent">field notes.</span>
+            Shopify CRO &amp; ecommerce <span className="text-accent">blog.</span>
           </>
         }
         subtitle={`Posts ${(page - 1) * POSTS_PER_PAGE + 1}–${Math.min(

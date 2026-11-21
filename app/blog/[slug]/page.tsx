@@ -4,7 +4,7 @@ import CtaBand from "../../components/CtaBand";
 import PostArticle from "../../components/PostArticle";
 import PostCard from "../../components/PostCard";
 import { getAllPublished, getPostBySlug, getRelatedPosts } from "../../lib/blog";
-import { absoluteUrl, SITE_URL } from "../../lib/site";
+import { absoluteUrl, DEFAULT_SHARE_IMAGE, SITE_URL } from "../../lib/site";
 import { truncate } from "../../lib/text";
 
 export const revalidate = 3600;
@@ -38,7 +38,9 @@ export async function generateMetadata({
   const image = post.ogImageUrl ?? post.coverUrl ?? undefined;
 
   return {
-    title,
+    // The layout appends " · Cracktab" (11 characters). Google cuts titles at
+    // roughly 60, so a long post title drops the brand rather than its end.
+    title: title.length + 11 > 60 ? { absolute: title } : title,
     description,
     alternates: {
       // `canonicalUrl` is set only when the piece ran somewhere else first.
@@ -55,13 +57,13 @@ export async function generateMetadata({
       modifiedTime: post.updatedAt.toISOString(),
       authors: [post.author.name],
       tags: post.tags.map((tag) => tag.name),
-      images: image ? [{ url: image, alt: post.coverAlt ?? post.title }] : undefined,
+      images: image ? [{ url: image, alt: post.coverAlt ?? post.title }] : [DEFAULT_SHARE_IMAGE],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: image ? [image] : [DEFAULT_SHARE_IMAGE.url],
     },
   };
 }

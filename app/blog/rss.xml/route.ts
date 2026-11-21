@@ -36,7 +36,7 @@ export async function GET() {
   <channel>
     <title>Cracktab Blog</title>
     <link>${SITE_URL}/blog</link>
-    <description>Build stories, industry notes, and behind-the-scenes content from the Cracktab team.</description>
+    <description>Shopify CRO, speed, SEO, migration and development guides from the Cracktab team.</description>
     <language>en</language>
     <lastBuildDate>${updated.toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml" />
