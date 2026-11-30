@@ -3,6 +3,7 @@ import { getAllPublished, getCategoryTree } from "./lib/blog";
 import type { CategoryNode } from "./lib/categories";
 import { APPS_HUB_PATH, appPath, appsWithPages } from "./lib/apps";
 import { appPrivacy } from "./lib/appPrivacy";
+import { PARTNER_TERMS_PATH, PARTNERS_PATH } from "./lib/partnerProgram";
 import { SITE_URL, serviceDetails } from "./lib/site";
 import { caseStudies } from "./lib/site";
 
@@ -39,6 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/blog", priority: 0.7 },
     { path: "/contact", priority: 0.7 },
     { path: "/faq", priority: 0.5 },
+    { path: PARTNERS_PATH, priority: 0.5 },
+    { path: PARTNER_TERMS_PATH, priority: 0.2 },
     { path: "/privacy", priority: 0.2 },
     ...appPrivacy.map((app) => ({ path: `/privacy/${app.slug}`, priority: 0.2 })),
     { path: "/imprint", priority: 0.2 },
