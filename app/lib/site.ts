@@ -11,6 +11,7 @@ export const primaryNav: NavLink[] = [
   { label: "Our Works", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "How We Work", href: "/how-we-work" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   // Shopify Themes, Shopify Apps and Blog are linked from the footer only.
@@ -110,6 +111,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     heading: "Company",
     links: [
       { label: "How We Work", href: "/how-we-work" },
+      { label: "Pricing", href: "/pricing" },
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "FAQ", href: "/faq" },

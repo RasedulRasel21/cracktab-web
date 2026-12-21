@@ -871,3 +871,137 @@ body:has(.theme-cream) footer {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  /pricing plan comparison table                                     */
+/*  Desktop: a normal table. At 760px and below it never scrolls       */
+/*  sideways: each row puts the feature on its own line, then the 3    */
+/*  plan values in 3 columns, and the plan-name row sticks under the   */
+/*  fixed site header (h-14 on phones, h-16 from 640px).               */
+/* ------------------------------------------------------------------ */
+.pricing-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  font-size: 15.5px;
+}
+.pricing-table th:not(:first-child),
+.pricing-table td:not(:first-child) {
+  text-align: center;
+  width: 19%;
+}
+.pricing-table thead th {
+  background: var(--surface);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.pricing-table thead th small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.pricing-table td:first-child {
+  font-weight: 500;
+}
+.pricing-table td:first-child small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.pricing-table tr.grp td {
+  background: var(--cream-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pricing-table .col-pop {
+  background: rgba(180, 240, 58, 0.14);
+}
+.pricing-table .y {
+  color: var(--olive);
+  font-weight: 700;
+}
+.pricing-table .n {
+  color: rgba(20, 20, 19, 0.3);
+}
+.pricing-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 760px) {
+  .pricing-table-wrap {
+    overflow: visible !important;
+  }
+  .pricing-table,
+  .pricing-table thead,
+  .pricing-table tbody {
+    display: block;
+    min-width: 0;
+  }
+  .pricing-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pricing-table th,
+  .pricing-table td {
+    padding: 10px 6px;
+    font-size: 14px;
+    border-bottom: 0;
+    width: auto !important;
+    text-align: center;
+  }
+  .pricing-table thead {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 2;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 12px -10px rgba(0, 0, 0, 0.25);
+  }
+  .pricing-table thead th {
+    font-size: 15px;
+    background: transparent;
+  }
+  .pricing-table thead th small {
+    font-size: 12px;
+  }
+  .pricing-table thead th:first-child {
+    display: none;
+  }
+  .pricing-table tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .pricing-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .pricing-table tbody td:first-child {
+    grid-column: 1 / -1;
+    text-align: left;
+    padding: 14px 14px 2px;
+    font-size: 14.5px;
+  }
+  .pricing-table tbody td:first-child small {
+    font-size: 12.5px;
+  }
+  .pricing-table tbody td:not(:first-child) {
+    padding-bottom: 14px;
+  }
+  .pricing-table tr.grp td {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 640px) and (max-width: 760px) {
+  .pricing-table thead {
+    top: 4rem;
+  }
+}
